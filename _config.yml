@@ -1,3 +1,13 @@
-theme: jekyll-theme-hacker
 title: Appealing Apps
-# description: Apps will be coming soon!
+description: Handy apps for everyday life.
+url: "https://appealingapps.dev"
+collections:
+  products:
+    output: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+permalink: /blog/:year/:month/:day/:title/

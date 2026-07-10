@@ -1,0 +1,18 @@
+---
+layout: default
+title: Blog
+---
+
+<section class="blog-index">
+  <p class="eyebrow">Appealing Apps blog</p>
+  <h1>Notes from the studio.</h1>
+  <div class="post-list">
+    {% for post in site.posts %}
+      <article>
+        <p class="post-date">{{ post.date | date: "%B %-d, %Y" }}</p>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
