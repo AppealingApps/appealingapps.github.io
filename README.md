@@ -24,6 +24,5 @@ Stop server with `Ctrl-C`.
 Add square PNG icons to `assets/images/apps/`:
 
 - `rainy-skies.png`
-- `we-feast.png`
 
 See `assets/images/apps/README.md` for details.

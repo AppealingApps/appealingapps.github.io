@@ -1,15 +1,17 @@
 <article class="product-card product-card--{{ include.product.theme }}">
-  <div class="product-card__topline">
-    <div class="product-icon" aria-hidden="true">
-      {% if include.product.icon_path %}<img src="{{ include.product.icon_path | relative_url }}" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">{% endif %}
-      <span{% if include.product.icon_path %} hidden{% endif %}>{{ include.product.icon }}</span>
-    </div>
-    <p>{{ include.product.kind }}</p>
-  </div>
   <div>
+    <div class="product-card__topline">
+      <div class="product-icon" aria-hidden="true">
+        {% if include.product.icon_path %}<img src="{{ include.product.icon_path | relative_url }}" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">{% endif %}
+        <span{% if include.product.icon_path %} hidden{% endif %}>{{ include.product.icon }}</span>
+      </div>
+      <p>{{ include.product.kind }}</p>
+    </div>
     <h3>{{ include.product.name }}</h3>
     <p class="product-tagline">{{ include.product.tagline }}</p>
   </div>
-  <p class="product-description">{{ include.product.description }}</p>
-  <a href="{{ include.product.external_url }}" rel="noopener">{{ include.product.cta }} <span aria-hidden="true">→</span></a>
+  <div class="product-card__details">
+    <p class="product-description">{{ include.product.description }}</p>
+    <a href="{{ include.product.external_url }}" rel="noopener">{{ include.product.cta }} <span aria-hidden="true">→</span></a>
+  </div>
 </article>

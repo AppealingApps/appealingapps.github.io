@@ -1,5 +1,6 @@
 ---
 name: Rainy Skies
+project_group: primary
 kind: Weather app
 tagline: Weather, right when you need it.
 description: A quick, beautiful way to check forecast, radar, and weather from your wrist.

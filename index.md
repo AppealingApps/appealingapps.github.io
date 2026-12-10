@@ -5,18 +5,27 @@ title: Appealing Apps
 
 <section class="hero" id="top">
   <p class="eyebrow">Apps for everyday life</p>
-  <h1>A couple of handy apps, made in Michigan.</h1>
-  <p class="hero-copy">I make useful things for small parts of your day—checking weather, figuring out dinner, and everything around them.</p>
+  <h1>Handy apps, made in Michigan.</h1>
+  <p class="hero-copy">I make apps for checking the weather and running sports tournaments.</p>
   <a class="button" href="#apps">Meet my apps <span aria-hidden="true">→</span></a>
 </section>
 
-<section class="products" id="apps" aria-labelledby="apps-title">
-  <div class="section-heading">
-    <p class="eyebrow">What we're making</p>
-    <h2 id="apps-title">Two apps, plenty to do.</h2>
-  </div>
+{% assign primary_projects = site.products | where: "project_group", "primary" %}
+{% assign side_projects = site.products | where_exp: "product", "product.project_group != 'primary'" %}
+
+<section class="products products--primary" id="apps" aria-labelledby="apps-title">
+  <h2 class="section-heading" id="apps-title">Primary projects</h2>
   <div class="product-grid">
-    {% for product in site.products %}
+    {% for product in primary_projects %}
+      {% include product-card.html product=product %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="products" id="side-projects" aria-labelledby="side-projects-title">
+  <h2 class="section-heading" id="side-projects-title">Side projects</h2>
+  <div class="product-grid">
+    {% for product in side_projects %}
       {% include product-card.html product=product %}
     {% endfor %}
   </div>
